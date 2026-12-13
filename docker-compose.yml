@@ -1,0 +1,19 @@
+# One command on any VPS:  docker compose up -d --build
+# Caddy gives you free HTTPS (needed for wss:// websockets) on your own domain.
+services:
+  liveflow:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATA: live                   # free external NSE + BSE quote mode
+      APP_USER: admin
+      APP_PASSWORD: change-me-now  # login for the site
+    expose: ["8080"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile", "caddy_data:/data"]
+    depends_on: [liveflow]
+volumes:
+  caddy_data:

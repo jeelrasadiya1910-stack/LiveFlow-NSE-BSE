@@ -1,0 +1,4 @@
+# Replace with your domain (point its DNS A-record to the server IP). Without a domain use ":80" (http only).
+market.yourdomain.com {
+  reverse_proxy liveflow:8080
+}

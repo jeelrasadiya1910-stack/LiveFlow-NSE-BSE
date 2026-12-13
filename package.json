@@ -1,0 +1,10 @@
+{
+  "name": "liveflow",
+  "version": "1.0.0",
+  "description": "Live F&O market terminal: market flow, OI build-up, intraday ORB setups, OI tracker",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": { "start": "node server/index.js", "dev": "DATA=sim node server/index.js", "live": "DATA=live node server/index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.21.2", "ws": "^8.18.0" }
+}
